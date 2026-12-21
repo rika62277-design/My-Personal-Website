@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rika | Personal Website</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #fff5fa;
+  --surface: #ffffff;
+  --text: #684257;
+  --muted: #a77b91;
+  --pink: #df79a8;
+  --pink2: #f5b8d2;
+  --border: #f5dce8;
+  --shadow: 0 12px 35px rgba(205,115,157,.12);
+}
+
+body.dark {
+  --bg: #201722;
+  --surface: #302333;
+  --text: #ffeaf4;
+  --muted: #d1a9bd;
+  --pink: #f08bb8;
+  --pink2: #a95883;
+  --border: #50364b;
+  --shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .4s, color .4s;
+  overflow-x: hidden;
+}
+
+/* LOADING SCREEN */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  transition: opacity .6s, visibility .6s;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-heart {
+  font-size: 55px;
+  animation: heartbeat 1s infinite;
+}
+
+.loader-bar {
+  width: 160px;
+  height: 5px;
+  border-radius: 20px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--pink);
+  transform-origin: left;
+  animation: loading 1.5s ease;
+}
+
+@keyframes loading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+/* BACKGROUND STARS */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .65;
+}
+
+/* CUSTOM CURSOR */
+
+.cursor {
+  position: fixed;
+  width: 13px;
+  height: 13px;
+  background: var(--pink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px var(--pink);
+}
+
+@media (hover: none) {
+  .cursor { display: none; }
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 7%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  color: var(--pink);
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  list-style: none;
+}
+
+.nav-links button {
+  border: none;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-links button:hover,
+.nav-links button.selected {
+  color: var(--pink);
+}
+
+.tools {
+  display: flex;
+  gap: 9px;
+}
+
+.tool-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--pink);
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* PAGE SYSTEM */
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  display: none;
+  min-height: 82vh;
+  padding: 65px 10%;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: appear .65s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-label {
+  color: var(--pink);
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.25;
+  margin: 10px 0;
+}
+
+h2 {
+  font-size: 32px;
+  color: var(--pink);
+  margin-bottom: 18px;
+}
+
+h3 { margin-bottom: 10px; }
+
+.highlight { color: var(--pink); }
+
+p {
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+/* HOME */
+
+.home {
+  align-items: center;
+  text-align: center;
+}
+
+.profile {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 7px solid var(--surface);
+  box-shadow: 0 8px 35px #df79a855;
+  animation: floating 4s infinite ease-in-out;
+}
+
+@keyframes floating {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.tag {
+  display: inline-block;
+  background: var(--surface);
+  color: var(--pink);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.btn {
+  padding: 13px 24px;
+  border-radius: 30px;
+  border: 1px solid var(--pink);
+  background: var(--pink);
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--pink);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #df79a855;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--pink2);
+}
+
+.icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.info:last-child { border: none; }
+
+.info span:first-child {
+  font-weight: 600;
+}
+
+.info span:last-child {
+  color: var(--muted);
+  text-align: right;
+}
+
+/* SOCIAL */
+
+.social-link {
+  display: block;
+  text-decoration: none;
+  color: var(--pink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 17px;
+  margin-bottom: 14px;
+  transition: .3s;
+}
+
+.social-link:hover {
+  transform: translateX(8px);
+  background: var(--bg);
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow);
+  transition: .4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.04);
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 200;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 12px 17px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 30px);
+}
+
+.music-player button {
+  border: none;
+  background: var(--pink);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.music-player small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.music-player strong {
+  font-size: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 25px;
+  text-align: center;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media(max-width: 850px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .nav-links button { font-size: 11px; }
+
+  .page { padding: 45px 7%; }
+}
+
+@media(max-width: 500px) {
+  .logo { font-size: 19px; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 27px; }
+  .gallery img { height: 160px; }
+  .music-player { right: 10px; bottom: 10px; }
+  .info { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+  <div class="loader-heart">💗</div>
+  <h3 class="highlight">Welcome to my website</h3>
+  <div class="loader-bar"><span></span></div>
+  <small>Loading something lovely...</small>
+</div>
+
+<canvas id="stars"></canvas>
+<div class="cursor" id="cursor"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Rika's Space ♡</div>
+
+  <ul class="nav-links">
+    <li><button class="selected" data-page="home">Home</button></li>
+    <li><button data-page="about">About</button></li>
+    <li><button data-page="biodata">Biodata</button></li>
+    <li><button data-page="hobbies">Hobbies</button></li>
+    <li><button data-page="social">Social</button></li>
+    <li><button data-page="gallery">Gallery</button></li>
+  </ul>
+
+  <div class="tools">
+    <button class="tool-btn" id="themeBtn">🌙</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- PAGE 1: HOME -->
+<section class="page active home" id="home">
+
+  <img src="images/profile.jpg.jpeg"
+       class="profile"
+       alt="Foto Rika"
+       onerror="this.src='https://placehold.co/400x400/f7c5dc/ffffff?text=Your+Photo'">
+
+  <span class="tag">WELCOME TO MY PERSONAL WEBSITE ✨</span>
+
+  <h1>Hi, I'm <span class="highlight">Rika!</span></h1>
+
+  <p>
+    Rika Maulina Agustiningsih
+  </p>
+
+  <p>
+    Welcome to my little world. Get to know me better!
+  </p>
+
+  <div class="buttons">
+    <button class="btn" onclick="goPage('about')">
+      Explore More ♡
+    </button>
+
+    <button class="btn secondary" onclick="goPage('gallery')">
+      My Gallery
+    </button>
+  </div>
+
+</section>
+
+<!-- PAGE 2: ABOUT -->
+<section class="page" id="about">
+
+  <div class="section-heading">
+    <span class="section-label">GET TO KNOW ME</span>
+    <h2>About Me ♡</h2>
+  </div>
+
+  <div class="card">
+    <h3>Hello, everyone! 🌷</h3>
+    <p>
+      Halo! Perkenalkan, nama saya Rika Maulina
+      Agustiningsih. Ini adalah website pribadi saya
+      yang menjadi tempat untuk berbagi cerita,
+      biodata, hobi, dan hal-hal yang saya sukai.
+    </p>
+
+    <br>
+
+    <p>
+      Saya senang mempelajari hal baru, mencoba
+      pengalaman baru, dan mengembangkan kemampuan
+      diri. Saya percaya bahwa setiap proses kecil
+      merupakan bagian dari perjalanan menuju masa depan.
+    </p>
+  </div>
+
+  <br>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🌸</div>
+      <h3>My Personality</h3>
+      <p>Saya adalah seseorang yang suka mempelajari hal baru,
+         memiliki rasa ingin tahu yang tinggi,
+          dan senang mencoba berbagai pengalaman.
+           Saya juga berusaha menjadi pribadi yang lebih baik,
+            mandiri, dan bertanggung jawab.
+             Bagi saya, setiap pengalaman adalah kesempatan untuk berkembang.
+            </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">✨</div>
+      <h3>My Dream</h3>
+      <p>Impian saya adalah menjadi seorang Dosen Teknik Informatika.
+         Saya ingin terus belajar, memperdalam ilmu teknologi,
+          dan suatu hari nanti bisa berbagi pengetahuan kepada orang lain.
+           Saya berharap dapat meraih cita-cita melalui usaha,
+            doa, dan kerja keras.
+          </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- PAGE 3: BIODATA -->
+<section class="page" id="biodata">
+
+  <div class="section-heading">
+    <span class="section-label">PERSONAL INFORMATION</span>
+    <h2>My Biodata 🎀</h2>
+    <p>Here are some details about me.</p>
+  </div>
+
+  <div class="card">
+
+    <div class="info">
+      <span>Nama Lengkap</span>
+      <span>Rika Maulina Agustiningsih</span>
+    </div>
+
+    <div class="info">
+      <span>Nama Panggilan</span>
+      <span>Rika</span>
+    </div>
+
+    <div class="info">
+      <span>Tempat, Tanggal Lahir</span>
+      <span>Bangkalan, 01 Agustus 2008</span>
+    </div>
+
+    <div class="info">
+      <span>Jenis Kelamin</span>
+      <span>Perempuan</span>
+    </div>
+
+    <div class="info">
+      <span>Alamat</span>
+      <span>Jalan Raya Sabiyan, Bangkalan</span>
+    </div>
+
+    <div class="info">
+      <span>Sekolah</span>
+      <span>SMA Negeri 2 Bangkalan</span>
+    </div>
+
+    <div class="info">
+      <span>Kelas</span>
+      <span>XII</span>
+    </div>
+
+    <div class="info">
+      <span>Cita-cita</span>
+      <span>Dosen TI</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAGE 4: HOBBIES -->
+<section class="page" id="hobbies">
+
+  <div class="section-heading">
+    <span class="section-label">THINGS I LOVE</span>
+    <h2>My Hobbies 🌷</h2>
+    <p>Some of my favorite activities.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🎧</div>
+      <h3>Listening Music</h3>
+      <p>Mendengarkan musik saat waktu luang.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📸</div>
+      <h3>Photography</h3>
+      <p>Mengabadikan momen yang berkesan.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Technology</h3>
+      <p>Mempelajari teknologi dan dunia digital.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>Gaming</h3>
+      <p>Bermain game untuk mengisi waktu luang.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PAGE 5: SOCIAL MEDIA -->
+<section class="page" id="social">
+
+  <div class="section-heading">
+    <span class="section-label">LET'S CONNECT</span>
+    <h2>My Social Media 💗</h2>
+    <p>Find me on social media.</p>
+  </div>
+
+  <div class="grid">
+
+    <a class="social-link"
+       href="https://instagram.com/"
+       target="_blank">
+      📷 Instagram
+      <p>@rikamaulinaaaa</p>
+    </a>
+
+    <a class="social-link"
+       href="https://tiktok.com/"
+       target="_blank">
+      🎵 TikTok
+      <p>@rikaaamaulina</p>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- PAGE 6: GALLERY -->
+<section class="page" id="gallery">
+
+  <div class="section-heading">
+    <span class="section-label">MY MEMORIES</span>
+    <h2>My Gallery 📸</h2>
+    <p>A collection of my favorite moments.</p>
+  </div>
+
+  <div class="gallery">
+
+    <img src="images/photo1.jpg.jpeg"
+         alt="Foto 1"
+         onerror="this.src='https://placehold.co/400x400/f5c4dc/ffffff?text=Photo+1'">
+
+    <img src="images/photo2.jpg.jpeg"
+         alt="Foto 2"
+         onerror="this.src='https://placehold.co/400x400/f5c4dc/ffffff?text=Photo+2'">
+
+    <img src="images/photo3.jpg.jpeg"
+         alt="Foto 3"
+         onerror="this.src='https://placehold.co/400x400/f5c4dc/ffffff?text=Photo+3'">
+
+    <img src="images/photo4.jpg.jpeg"
+         alt="Foto 4"
+         onerror="this.src='https://placehold.co/400x400/f5c4dc/ffffff?text=Photo+4'">
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+  <button id="musicBtn">▶</button>
+
+  <div>
+    <strong>My Favorite Music ♡</strong>
+    <small id="musicStatus">Click play to listen</small>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="music/song.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<footer>
+  Made with ♡ by Rika Maulina Agustiningsih
+  <br>
+  © 2026 My Personal Website
+</footer>
+
+<script>
+
+/* LOADING ANIMATION */
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1500);
+});
+
+/* PAGE NAVIGATION */
+
+function goPage(id) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-links button').forEach(btn => {
+    btn.classList.toggle('selected', btn.dataset.page === id);
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+document.querySelectorAll('.nav-links button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    goPage(btn.dataset.page);
+  });
+});
+
+/* DARK MODE */
+
+const themeBtn = document.getElementById('themeBtn');
+
+if (localStorage.getItem('rika-theme') === 'dark') {
+  document.body.classList.add('dark');
+  themeBtn.textContent = '☀️';
+}
+
+themeBtn.addEventListener('click', () => {
+
+  document.body.classList.toggle('dark');
+
+  const dark = document.body.classList.contains('dark');
+
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+
+  localStorage.setItem(
+    'rika-theme',
+    dark ? 'dark' : 'light'
+  );
+
+});
+
+/* MUSIC PLAYER */
+
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+const musicStatus = document.getElementById('musicStatus');
+
+musicBtn.addEventListener('click', async () => {
+
+  if (music.paused) {
+
+    try {
+      await music.play();
+      musicBtn.textContent = 'Ⅱ';
+      musicStatus.textContent = 'Now playing ♫';
+    } catch {
+      musicStatus.textContent = 'Periksa file music/song.mp3';
+    }
+
+  } else {
+
+    music.pause();
+    musicBtn.textContent = '▶';
+    musicStatus.textContent = 'Music paused';
+
+  }
+
+});
+
+music.addEventListener('ended', () => {
+  musicBtn.textContent = '▶';
+});
+
+/* CURSOR ANIMATION */
+
+const cursor = document.getElementById('cursor');
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.querySelectorAll('button, a, img').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    });
+
+    item.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+}
+
+/* MOVING STARS */
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+
+function resizeCanvas() {
+
+  canvas.width = window.innerWidth *
+    Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.height = window.innerHeight *
+    Math.min(window.devicePixelRatio || 1, 2);
+
+  ctx.setTransform(
+    Math.min(window.devicePixelRatio || 1, 2),
+    0, 0,
+    Math.min(window.devicePixelRatio || 1, 2),
+    0, 0
+  );
+
+  stars = Array.from({length: 65}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 2 + 0.5,
+    speed: Math.random() * 0.5 + 0.15,
+    opacity: Math.random()
+  }));
+
+}
+
+function animateStars() {
+
+  ctx.clearRect(0, 0, window.innerWidth,
+    window.innerHeight);
+
+  stars.forEach(star => {
+
+    star.y -= star.speed;
+    star.opacity += (Math.random() - 0.5) * 0.04;
+
+    if (star.opacity < 0.2) star.opacity = 0.2;
+    if (star.opacity > 1) star.opacity = 1;
+
+    if (star.y < 0) {
+      star.y = window.innerHeight;
+      star.x = Math.random() * window.innerWidth;
+    }
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0,
+      Math.PI * 2);
+
+    ctx.fillStyle = `rgba(225,120,170,${star.opacity})`;
+    ctx.fill();
+
+  });
+
+  requestAnimationFrame(animateStars);
+
+}
+
+window.addEventListener('resize', resizeCanvas);
+
+resizeCanvas();
+animateStars();
+
+</script>
+
+</body>
+</html>
